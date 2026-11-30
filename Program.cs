@@ -1,59 +1,12 @@
-﻿using System.Drawing;
-
-class Program
+﻿class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        Square square = new Square(2);
-        Circle circle = new Circle(3);
+        int[] nums = [1, 2, 3, 4, 5];
 
-        List<Figure> figures = new List<Figure> {square, circle};
-
-        foreach (Figure fig in figures)
+        foreach (ref int n in nums.AsSpan())
         {
-            fig.Draw();
+            n *= 8;
         }
-    }
-}
-
-
-class Figure
-{
-    int Size;
-
-    public virtual void Draw()
-    {
-        Console.WriteLine("figure");
-    }
-
-    public Figure(int size)
-    {
-        Size = size;
-    }
-}
-
-class Square : Figure
-{
-    public override void Draw()
-    {
-        Console.WriteLine("🟩");
-    }
-
-    public Square(int size) : base (size)
-    {
-        
-    }
-}
-
-class Circle : Figure
-{
-    public Circle (int size) : base (size)
-    {
-        
-    }
-
-    public override void Draw()
-    {
-        Console.WriteLine("🟢");
     }
 }
