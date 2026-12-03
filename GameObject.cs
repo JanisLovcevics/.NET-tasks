@@ -1,6 +1,3 @@
-using System.Net.Http.Headers;
-using System.Runtime.CompilerServices;
-
 class GameObject
 {
     public string Name {get; set;}

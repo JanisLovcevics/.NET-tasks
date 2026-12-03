@@ -2,7 +2,7 @@
 using Raylib_cs;
 using static Raylib_cs.Raylib;
 
-class Program
+class Scene
 {
     static void Main()
     {
