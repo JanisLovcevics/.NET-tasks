@@ -1,12 +1,19 @@
-﻿class Program
+﻿using System.Numerics;
+using Raylib_cs;
+using static Raylib_cs.Raylib;
+
+class Program
 {
     static void Main()
     {
-        int[] nums = [1, 2, 3, 4, 5];
+        InitWindow(800, 600, "Window");
+        SetTargetFPS(60);
 
-        foreach (ref int n in nums.AsSpan())
+        while(!WindowShouldClose())
         {
-            n *= 8;
+            float deltaTime = GetFrameTime();
         }
+
+        CloseWindow();
     }
 }
