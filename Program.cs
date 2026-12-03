@@ -1,94 +1,171 @@
-﻿class BoxTester
+﻿class Program
 {
-    static void Main(string[] args)
+    static List<Box> boxes = new List<Box>();
+    static int boxIndex = 0;
+
+    static void Main()
     {
-        Box box = new Box(2.5, 5.0, 6.0);
+        bool active = true;
 
-        Console.WriteLine($"Area: {box.area()}  volume: {box.volume()}");
-        Console.WriteLine($"length: {box.Length()} height: {box.Height()} width: {box.Width()}");
-        Console.WriteLine($"Nests: {box.nests(new Box(3.0, 5.1, 7.0))}");
-    }
-}
+        while(active)
+        {
+            Console.WriteLine("1. izveidot jaunu Box objektu");
+            Console.WriteLine("2. apskatīt objekta datus");
+            Console.WriteLine("3. rediģēt objekta izmērus");
+            Console.WriteLine("4. aprēķināt laukumu");
+            Console.WriteLine("5. aprēķināt tilpumu");
+            Console.WriteLine("6. izveidot lielāku vai mazāku kasti");
+            Console.WriteLine("7. pārbaudīt, vai viena kaste ietilpst otrā");
+            Console.WriteLine("0. iziet");
 
-class Box
-{
-    private double width;
-    private double height;
-    private double length;
-    private double size;
+            string action = Console.ReadLine();
 
-    public Box (double width, double height, double length)
-    {
-        this.width = width;
-        this.height = height;
-        this.length = length;
-    }
+            Console.Clear();
 
-    public Box (double size)
-    {
-        this.size = size;
-    }
+            if (int.TryParse(action, out int result))
+            {
+                if (result > 1 && result < 8)
+                {
+                    Console.Write("Enter box number: ");
+                    
+                    if (IsValidIndex(Console.ReadLine(), out int newBoxIndex))
+                    {
+                        boxIndex = newBoxIndex;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+                }
 
-    public Box (Box oldBox)
-    {
-        width = oldBox.width;
-        height = oldBox.height;
-        length = oldBox.length;
-        size = oldBox.size;
-    }
+                switch (result)
+                {
+                    case 0: active = false; break;
+                    case 1: CreateBox(); break;
+                    case 2: Console.WriteLine($"Width: {boxes[boxIndex].Width}\nHeight: {boxes[boxIndex].Height}\nLength: {boxes[boxIndex].Length}"); break;
+                    case 3: ChangeSizes(); break;
+                    case 4: Console.WriteLine($"Laukums: {boxes[boxIndex].Area()}"); break;
+                    case 5: Console.WriteLine($"Tilpums: {boxes[boxIndex].Volume()}"); break;
+                    case 6: 
+                        Console.Write("Bigger or smaller: ");
+                        switch (Console.ReadLine())
+                        {
+                            case "bigger": boxes.Add(boxes[boxIndex].BiggerBox()); break;
+                            case "smaller": boxes.Add(boxes[boxIndex].SmallerBox()); break;
+                            default: Console.WriteLine("Wrong input"); break;
+                        } 
+                        break;
+                    case 7: 
+                        Console.Write("Enter outside box index: ");
+                        if (IsValidIndex(Console.ReadLine(), out int outsideBoxIndex))
+                        {
+                            Console.WriteLine(boxes[boxIndex].Nests(boxes[outsideBoxIndex]) ? "Fits" : "Not fits");
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                        break;
+                    default: Console.WriteLine("Wrong action"); break;
+                }
+            }
 
-    public double volume()
-    {
-        return width * height * length;
-    }
-
-    double faceArea()
-    {
-        return width * height;
-    }
-
-    double topArea()
-    {
-        return width * length;
-    }
-
-    double sideArea()
-    {
-        return length * height;
-    }
-
-    public double area()
-    {
-        return 2 * faceArea() + 2 * topArea() + 2 * sideArea();
-    }
-
-    public double Length()
-    {
-        return length;
-    }
-
-    public double Height()
-    {
-        return height;
-    }
-
-    public double Width()
-    {
-        return width;
+            Console.WriteLine("\n\n");
+        }
     }
 
-    public Box biggerBox (Box oldBox)
+    static void CreateBox()
     {
-        return new Box(1.25*oldBox.width, 1.25*oldBox.height, 1.25*oldBox.length);
+        Console.Write("Ievadi 1 skaitli kubam, vai 3 skaitļus paralēlskaldnim: ");
+        string[] input = Console.ReadLine().Split();
+        
+        try
+        {
+            if(input.Length == 1)
+            {
+                if (double.TryParse(input[0], out double result))
+                {
+                    boxes.Add(new Box(result));
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else if (input.Length == 3)
+            {
+                double[] sizes = new double[3];
+
+                for (int i = 0; i < input.Length; i++)
+                {
+                    if (double.TryParse(input[i], out double result))
+                    {
+                        sizes[i] = result;
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+
+                boxes.Add(new Box(sizes[0], sizes[1], sizes[2]));
+            }
+            else
+            {
+                return;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Invalid input: {ex.Message}");
+        }
+        
     }
 
-    public Box smallerBox (Box oldBox)
+    static void ChangeSizes()
     {
-        return new Box(0.75*oldBox.width, 0.75*oldBox.height, 0.75*oldBox.length);
+        try
+        {
+            Console.Write("Enter box width: ");
+            double width = double.Parse(Console.ReadLine());
+            Console.Write("Enter box height: ");
+            double height = double.Parse(Console.ReadLine());
+            Console.Write("Enter box length: ");
+            double length = double.Parse(Console.ReadLine());
+            boxes[boxIndex].Width = width;
+            boxes[boxIndex].Height = height;
+            boxes[boxIndex].Length = length;
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Invalid inout: {ex.Message}");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Not a number");
+            return;
+        }
     }
 
-    public bool nests (Box outsideBox)
+    static bool IsValidIndex(string input, out int index)
     {
-        return length < outsideBox.length && width < outsideBox.width && height < outsideBox.height;
+        if (int.TryParse(input, out int result))
+        {
+            result--;
+            if(result >= 0 && result < boxes.Count)
+            {
+                index = result;
+                return true;
+            }
+            else
+            {
+                Console.WriteLine("Wrong number");
+                index = 0;
+                return false;
+            }
+        }
+        Console.WriteLine("Not a number");
+        index = 0;
+        return false;
     }
 }
