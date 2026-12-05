@@ -9,6 +9,7 @@ class Component
     public virtual void Start() {}
 
     public virtual void Update(float deltaTime) {}
+    public virtual void Render(IRenderer renderer) {}
 
     public virtual void OnDestroy() {}
 }

@@ -8,10 +8,19 @@
     ".NETCoreApp,Version=v10.0": {
       "csharp-ievads/1.0.0": {
         "dependencies": {
+          "Aether.Physics2D": "2.2.0",
           "Raylib-cs": "8.1.0"
         },
         "runtime": {
           "csharp-ievads.dll": {}
+        }
+      },
+      "Aether.Physics2D/2.2.0": {
+        "runtime": {
+          "lib/net8.0/Aether.Physics2D.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.0"
+          }
         }
       },
       "Raylib-cs/8.1.0": {
@@ -61,6 +70,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "Aether.Physics2D/2.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/6WSIiXeHYG6JpZHshIBg4nTi2rMMrdzkSUQPdWqjT2xyYOsZSdrfUuF3xWAHHUgq8Rlv07ZLUFV8ml6nIeMDw==",
+      "path": "aether.physics2d/2.2.0",
+      "hashPath": "aether.physics2d.2.2.0.nupkg.sha512"
     },
     "Raylib-cs/8.1.0": {
       "type": "package",
